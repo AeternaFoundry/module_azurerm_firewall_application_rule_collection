@@ -17,6 +17,12 @@ Required:
         - source_addresses (optional)
         - source_ip_groups (optional)
         - target_fqdns (optional)
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +42,12 @@ EOT
       source_addresses = optional(list(string))
       source_ip_groups = optional(list(string))
       target_fqdns     = optional(list(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

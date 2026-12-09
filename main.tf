@@ -25,5 +25,15 @@ resource "azurerm_firewall_application_rule_collection" "firewall_application_ru
       target_fqdns     = rule.value.target_fqdns
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
