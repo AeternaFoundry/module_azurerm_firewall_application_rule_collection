@@ -120,7 +120,7 @@ EOT
         contains(["Allow", "Deny"], v.action)
       )
     ])
-    error_message = "must be one of: Allow, Deny"
+    error_message = "must be one of: \"Allow\", \"Deny\""
   }
   validation {
     condition = alltrue([
@@ -128,7 +128,7 @@ EOT
         alltrue([for item in v.rule : (item.protocol == null || alltrue([for item in item.protocol : (contains(["Http", "Https", "Mssql"], item.type))]))])
       )
     ])
-    error_message = "must be one of: Http, Https, Mssql"
+    error_message = "must be one of: \"Http\", \"Https\", \"Mssql\""
   }
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
